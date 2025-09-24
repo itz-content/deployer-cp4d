@@ -36,3 +36,4 @@ cp4d:
         scale: level_1
         license_service:
           threads_per_core: 2
+      - name: lite
