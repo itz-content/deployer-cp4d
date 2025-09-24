@@ -22,10 +22,8 @@ spec:
       default: ""
     - name: file-storage
       type: string
-      default: ocs-external-storagecluster-cephfs
     - name: block-storage
       type: string
-      default: ocs-external-storagecluster-ceph-rbd
     - name: deployer-pvc
       type: string
       default: cloud-pak-deployer-pvc
