@@ -158,7 +158,7 @@ spec:
         name: run-cloud-pak-deployer
       params:
         - name: configmap
-          value: cpd-config
+          value: $(params.cloud-pak-deployer-configmap)
         - name: namespace
           value: $(params.deployer-namespace)
         - name: cloud-pak-deployer-version
