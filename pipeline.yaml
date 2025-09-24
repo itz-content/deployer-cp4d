@@ -132,7 +132,7 @@ spec:
     - name: create-pvc
       displayName: Create the PVC for cloud pak deployer status files
       runAfter:
-        - create-configmap-temp
+        - create-cloud-pak-deployer-configmap
       taskRef:
         kind: Task
         name: create-pvc
