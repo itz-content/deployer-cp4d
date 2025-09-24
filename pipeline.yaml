@@ -131,6 +131,10 @@ spec:
           value: $(params.deployer-namespace)
         - name: configmap
           value: $(params.cloud-pak-deployer-configmap)
+        - name: file-storage
+          value: $(params.file-storage)
+        - name: block-storage
+          value: $(params.block-storage)
     - name: create-pvc
       displayName: Create the PVC for cloud pak deployer status files
       runAfter:
