@@ -1,7 +1,7 @@
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
-  name: configure-deployer
+  generateName: run-deployer-
   namespace: default
 spec:
   pipelineRef:
