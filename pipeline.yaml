@@ -123,6 +123,8 @@ spec:
       params:
         - name: filename
           value: $(params.cloud-pak-deployer-content-file)
+        - name: repo
+          value: $(params.repo)
         - name: tag
           value: $(params.tag)
         - name: namespace
