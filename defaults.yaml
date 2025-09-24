@@ -1,0 +1,3 @@
+cloud-pak-deployer-version: latest
+cp4d-version: 5.2.0
+deployer-namespace: cloud-pak-deployer

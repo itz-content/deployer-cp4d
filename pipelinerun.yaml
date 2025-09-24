@@ -1,0 +1,35 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: configure-deployer
+  namespace: default
+spec:
+  pipelineRef:
+    name: configure-deployer
+  params:
+    - name: cloud-pak-deployer-version
+      value: latest
+    - name: cp4d-version
+      value: "5.2.0"
+    - name: deployer-namespace
+      value: cloud-pak-deployer
+    - name: deployer-sa
+      value: cpd-sa
+    - name: ibm-entitlement-key
+      value: "" # Or pass one if needed at runtime
+    - name: cloudpak
+      value: cp4d
+    - name: file-storage
+      value: ocs-external-storagecluster-cephfs
+    - name: block-storage
+      value: ocs-external-storagecluster-ceph-rbd
+    - name: deployer-pvc
+      value: cloud-pak-deployer-pvc
+    - name: cloud-pak-deployer-content-file
+      value: base-cpd-5.2.0.yaml
+    - name: tag
+      value: base-5.2.0
+    - name: repo
+      value: deployer-cp4d
+    - name: cloud-pak-deployer-configmap
+      value: cloud-pak-deployer-config
