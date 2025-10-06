@@ -1,5 +1,5 @@
 cloud-pak-deployer-version: latest
-cp4d-version: 5.1.3
+cp4d-version: 5.2.1
 deployer-namespace: cloud-pak-deployer
 file-storage: ocs-external-storagecluster-cephfs
 block-storage: ocs-external-storagecluster-ceph-rbd
