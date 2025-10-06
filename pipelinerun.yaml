@@ -10,7 +10,7 @@ spec:
     - name: cloud-pak-deployer-version
       value: latest
     - name: cp4d-version
-      value: "5.2.0"
+      value: "5.1.3"
     - name: deployer-namespace
       value: cloud-pak-deployer
     - name: deployer-sa
@@ -26,9 +26,9 @@ spec:
     - name: deployer-pvc
       value: cloud-pak-deployer-pvc
     - name: cloud-pak-deployer-content-file
-      value: base-cpd-5.2.0.yaml
+      value: base-cpd-5.1.3.yaml
     - name: tag
-      value: base-5.2.0
+      value: base-5.1.3
     - name: repo
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap
