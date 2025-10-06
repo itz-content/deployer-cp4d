@@ -35,7 +35,7 @@ All deployment assets (including the Tekton pipelines and required metadata) are
 
 -----
 
-### ⚙️ Utilizing This Repository in IBM Technology Zone
+### Utilizing This Repository in IBM Technology Zone
 
 To connect your deployment environment to our certified asset packages, you must configure the **Terraform overrides** provided by IBM Technology Zone.
 
@@ -55,3 +55,13 @@ To connect your deployment environment to our certified asset packages, you must
 ```
 
 This ensures your deployment pipeline targets the correct, certified version (`base-5.2.0` in this example) from this repository and uses your customized **`defaults.yaml`** file for environment parameters.
+
+Here is a clean and polished way to present that crucial note, highlighting the importance of using Git tags:
+
+---
+
+### A Note on Release Integrity
+
+The `release` field **will only accept a Git tag**.
+
+This is by design to ensure the **immutability** of every certified deployment package. Unlike Git branches, which can be updated at any time, a tag represents a permanent, unchanging snapshot of the code. Relying on tags guarantees that once an environment is certified and deployed, the underlying deployment assets remain consistent and tamper-proof.
