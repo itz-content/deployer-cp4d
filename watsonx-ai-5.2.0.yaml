@@ -1,0 +1,147 @@
+global_config:
+  environment_name: demo
+  cloud_platform: existing-ocp
+  confirm_destroy:
+openshift:
+  - name: cpd-demo
+    ocp_version: 4.18
+    cluster_name: cpd-demo
+    domain_name: example.com
+    openshift_ai:
+      install: False
+      channel: fast
+    gpu:
+      install: False
+    openshift_storage:
+      - storage_name: custom
+        storage_type: custom
+        ocp_storage_class_file: ${FILE_STORAGECLASS}
+        ocp_storage_class_block: ${BLOCK_STORAGECLASS}
+cp4d:
+  - project: cpd
+    openshift_cluster_name: cpd-demo
+    cp4d_version: 5.2.0
+    cp4d_entitlement:
+      - cpd-enterprise
+    cp4d_production_license: True
+    accept_licenses: True
+    db2u_limited_privileges: False
+    use_fs_iam: True
+    operators_project: cpd-operators
+    ibm_cert_manager: False
+    install_day0_patch: True
+    state: installed
+    cartridges:
+      - name: cp-foundation
+        scale: level_1
+        license_service:
+          threads_per_core: 2
+      - name: lite
+      - name: watsonx_ai
+        description: watsonx.ai
+        state: removed
+        installation_options:
+          tuning_disabled: true
+          lite_install: false
+        models:
+          - model_id: allam-1-13b-instruct
+            state: removed
+            # model_install_parameters can be used for sharding and node pinning according to
+            # instructions at https://www.ibm.com/docs/en/software-hub/5.1.x?topic=setup-adding-foundation-models
+            #model_install_parameters:
+            #  shards: 2
+            #  nodeSelector:
+            #    kubernetes.io/hostname: hostname
+          - model_id: codellama-codellama-34b-instruct-hf
+            state: removed
+          - model_id: codestral-2501
+            state: removed
+          - model_id: codestral-22b
+            state: removed
+          - model_id: elyza-japanese-llama-2-7b-instruct
+            state: removed
+          - model_id: google-flan-t5-xl
+            state: removed
+          - model_id: google-flan-t5-xxl
+            state: removed
+          - model_id: google-flan-ul2
+            state: removed
+          - model_id: ibm-granite-13b-instruct-v2
+            state: removed
+          - model_id: granite-3-2-8b-instruct
+            state: removed
+          - model_id: granite-3-2b-instruct
+            state: removed
+          - model_id: granite-3-8b-instruct
+            state: removed
+          - model_id: granite-guardian-3-2b
+            state: removed
+          - model_id: granite-guardian-3-8b
+            state: removed
+          - model_id: granite-3b-code-instruct
+            state: removed
+          - model_id: granite-8b-code-instruct
+            state: removed
+          - model_id: granite-20b-code-instruct
+            state: removed
+          - model_id: granite-20b-code-base-schema-linking
+            state: removed
+          - model_id: granite-20b-code-base-sql-gen
+            state: removed
+          - model_id: granite-34b-code-instruct
+            state: removed
+          - model_id: core42-jais-13b-chat
+            state: removed
+          - model_id: llama-3-2-1b-instruct
+            state: removed
+          - model_id: llama-3-2-3b-instruct
+            state: removed
+          - model_id: llama-3-2-11b-vision-instruct
+            state: removed
+          - model_id: llama-3-2-90b-vision-instruct
+            state: removed
+          - model_id: llama-guard-3-11b-vision
+            state: removed
+          - model_id: llama-3-405b-instruct
+            state: removed
+          - model_id: meta-llama-llama-2-13b-chat
+            state: removed
+          - model_id: ministral-8b-instruct
+            state: removed
+          - model_id: mistral-small-24b-instruct-2501
+            state: removed
+          - model_id: mistral-small-instruct
+            state: removed
+          - model_id: mistral-large-instruct-2411
+            state: removed
+          - model_id: mistral-large
+            state: removed
+          - model_id: mistralai-mixtral-8x7b-instruct-v01
+            state: removed
+          - model_id: pixtral-large-instruct
+            state: removed
+          - model_id: pixtral-12b
+            state: removed
+          # Embedding models
+          - model_id: all-minilm-l6-v2
+            state: removed
+          - model_id: all-minilm-l12-v2
+            state: removed
+          - model_id: all-minilm-l12-v2
+            state: removed
+          - model_id: granite-embedding-107m-multilingual
+            state: removed
+          - model_id: granite-embedding-107m-multilingual
+            state: removed
+          - model_id: granite-embedding-278m-multilingual
+            state: removed
+          - model_id: ms-marco-minilm-l-12-v2
+            state: removed
+          - model_id: ms-marco-minilm-l-12-v2
+            state: removed
+          - model_id: multilingual-e5-large
+            state: removed
+          - model_id: ibm-slate-30m-english-rtrvr
+            state: removed
+          - model_id: ibm-slate-125m-english-rtrvr
+            state: removed
