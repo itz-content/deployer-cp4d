@@ -117,7 +117,7 @@ spec:
         - create-ibm-entitlement-secret
       taskRef:
         kind: Task
-        name: create-configmap-temp
+        name: create-configmap-from-file
       params:
         - name: filename
           value: $(params.cloud-pak-deployer-content-file)

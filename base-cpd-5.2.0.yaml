@@ -4,7 +4,7 @@ global_config:
   confirm_destroy:
 openshift:
   - name: cpd-demo
-    ocp_version: 4.16
+    ocp_version: 4.18
     cluster_name: cpd-demo
     domain_name: example.com
     openshift_ai:
