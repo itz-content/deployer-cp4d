@@ -35,6 +35,8 @@ spec:
       type: string
     - name: cloud-pak-deployer-configmap
       type: string
+  workspaces:
+    - name: shared-data
   tasks:
     - name: create-namespace-for-cloud-pak-deployer
       displayName: Create Namespace For Cloud Pak Deployer
@@ -133,6 +135,9 @@ spec:
           value: $(params.file-storage)
         - name: block-storage
           value: $(params.block-storage)
+      workspaces:
+        - name: source
+          workspace: shared-data
     - name: create-pvc
       displayName: Create the PVC for cloud pak deployer status files
       runAfter:

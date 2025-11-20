@@ -26,10 +26,19 @@ spec:
     - name: deployer-pvc
       value: cloud-pak-deployer-pvc
     - name: cloud-pak-deployer-content-file
-      value: base-cpd-5.2.0.yaml
+      value: watsonx-ai-5.2.0.yaml
     - name: tag
-      value: base-5.2.0
+      value: watsonx-ai-5.2.0
     - name: repo
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap
       value: cloud-pak-deployer-config
+  workspaces:
+    - name: shared-data
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteMany
+          resources:
+            requests:
+              storage: 1Gi
