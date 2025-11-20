@@ -33,3 +33,12 @@ spec:
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap
       value: cloud-pak-deployer-config
+  workspaces:
+    - name: shared-data
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 1Gi
