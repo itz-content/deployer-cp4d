@@ -163,6 +163,7 @@ spec:
       taskRef:
         kind: Task
         name: run-cloud-pak-deployer
+      timeout: "12h"
       params:
         - name: configmap
           value: $(params.cloud-pak-deployer-configmap)
