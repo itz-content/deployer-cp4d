@@ -4,7 +4,7 @@ global_config:
   confirm_destroy:
 openshift:
   - name: cpd-demo
-    ocp_version: 4.16
+    ocp_version: 4.18
     cluster_name: cpd-demo
     domain_name: example.com
     openshift_ai:
@@ -37,3 +37,42 @@ cp4d:
         license_service:
           threads_per_core: 2
       - name: lite
+      - name: analyticsengine
+        description: Analytics Engine Powered by Apache Spark
+        size: small
+        state: installed
+      - name: dataproduct
+        description: Data Product Hub
+        state: installed
+      - name: dashboard
+        description: Cognos Dashboards
+        state: installed
+      - name: datastage-ent-plus
+        description: DataStage Enterprise Plus
+        state: installed
+      - name: db2
+        description: Db2 OLTP
+        size: small
+        state: installed
+      - name: dmc
+        description: Db2 Data Management Console
+        state: installed
+      - name: dp
+        description: Data Privacy
+        size: small
+        state: installed
+      - name: ikc_standard
+        description: IBM Knowledge Catalog - Standard edition
+        size: small
+        state: installed
+        installation_options:
+          enableKnowledgeGraph: True
+          enableDataQuality: True
+          enableSemanticEnrichment: False
+          enableAISearch: False
+          enableModelsOn: cpu
+          useFDB: False
+      - name: mantaflow
+        description: MANTA Automated Lineage
+        size: small
+        state: installed
