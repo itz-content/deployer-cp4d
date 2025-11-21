@@ -41,6 +41,10 @@ cp4d:
         description: Analytics Engine Powered by Apache Spark
         size: small
         state: installed
+      - name: datalineage
+        description: IBM MANTA Data Lineage
+        size: small
+        state: installed
       - name: dataproduct
         description: Data Product Hub
         state: installed
@@ -72,7 +76,11 @@ cp4d:
           enableAISearch: False
           enableModelsOn: cpu
           useFDB: False
-      - name: mantaflow
-        description: MANTA Automated Lineage
+      - name: replication
+        description: Data Replication
+        license: IDRC
         size: small
+        state: installed
+      - name: ws
+        description: Watson Studio
         state: installed
