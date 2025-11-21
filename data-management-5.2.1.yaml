@@ -20,7 +20,7 @@ openshift:
 cp4d:
   - project: cpd
     openshift_cluster_name: cpd-demo
-    cp4d_version: 5.1.3
+    cp4d_version: 5.2.1
     cp4d_entitlement:
       - cpd-enterprise
     cp4d_production_license: True
@@ -41,16 +41,6 @@ cp4d:
         description: Analytics Engine Powered by Apache Spark
         size: small
         state: installed
-      - name: datalineage
-        description: IBM MANTA Data Lineage
-        size: small
-        state: installed
-      - name: dataproduct
-        description: Data Product Hub
-        state: installed
-      - name: dashboard
-        description: Cognos Dashboards
-        state: installed
       - name: datastage-ent-plus
         description: DataStage Enterprise Plus
         state: installed
@@ -60,10 +50,6 @@ cp4d:
         state: installed
       - name: dmc
         description: Db2 Data Management Console
-        state: installed
-      - name: dp
-        description: Data Privacy
-        size: small
         state: installed
       - name: ikc_standard
         description: IBM Knowledge Catalog - Standard edition
@@ -76,11 +62,18 @@ cp4d:
           enableAISearch: False
           enableModelsOn: cpu
           useFDB: False
-      - name: replication
-        description: Data Replication
-        license: IDRC
+      - name: match360
+        description: IBM Match 360
         size: small
+        wkc_enabled: true
         state: installed
       - name: ws
         description: Watson Studio
+        state: installed
+      - name: ws-runtimes
+        description: Watson Studio Runtimes
+        runtimes:
+          - ibm-cpd-ws-runtime-241-py
+          - ibm-cpd-ws-runtime-241-pygpu
+          - ibm-cpd-ws-runtime-241-r
         state: installed
