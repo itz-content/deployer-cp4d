@@ -61,8 +61,8 @@ cp4d:
       - name: datastage-ent-plus
         description: DataStage Enterprise Plus
         state: installed
-      - name: mantaflow
-        description: MANTA Automated Lineage
+      - name: datalineage
+        description: IBM MANTA Data Lineage
         size: small
         state: installed
       - name: ikc_premium
@@ -76,3 +76,8 @@ cp4d:
           enableAISearch: False
           enableModelsOn: cpu
           useFDB: False
+      - name: replication
+        description: Data Replication
+        license: IDRC
+        size: small
+        state: installed
