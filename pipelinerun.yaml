@@ -26,9 +26,9 @@ spec:
     - name: deployer-pvc
       value: cloud-pak-deployer-pvc
     - name: cloud-pak-deployer-content-file
-      value: watson-discovery-5.1.3.yaml
+      value: watsonx-orchestrate-5.1.3.yaml
     - name: tag
-      value: watson-discovery-5.1.3
+      value: watsonx-orchestrate-5.1.3
     - name: repo
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap

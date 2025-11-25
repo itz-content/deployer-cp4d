@@ -28,7 +28,7 @@ cp4d:
     db2u_limited_privileges: False
     use_fs_iam: True
     operators_project: cpd-operators
-    ibm_cert_manager: False
+    ibm_cert_manager: True
     install_day0_patch: True
     state: installed
     cartridges:
@@ -37,9 +37,15 @@ cp4d:
         license_service:
           threads_per_core: 2
       - name: lite
-      - name: watson-discovery
-        description: Watson Discovery
-        state: installed
+      - name: watsonx_orchestrate
+        description: watsonx.orchestrate
+        installation_options:
+          watsonx_orchestrate_watsonx_ai_type: false
         instances:
-          - name: wd-instance
-            description: "Watson Discovery instance"
+          - name: wxo-instance
+            description: "watsonx Orchestrate instance"
+        state: installed
+      - name: watson-assistant
+        description: Watson Assistant
+        size: small
+        state: installed
