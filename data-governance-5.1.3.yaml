@@ -41,18 +41,38 @@ cp4d:
         description: Db2 OLTP
         size: small
         state: installed
-      - name: wml
-        description: Watson Machine Learning
+      - name: dmc
+        description: Db2 Data Management Console
+        state: installed
+      - name: dp
+        description: Data Privacy
         size: small
         state: installed
-      - name: ws
-        description: Watson Studio
+      - name: dataproduct
+        description: Data Product Hub
         state: installed
-      - name: watsonx_governance
-        description: watsonx.governance
+      - name: analyticsengine
+        description: Analytics Engine Powered by Apache Spark
+        size: small
+        state: installed
+      - name: dashboard
+        description: Cognos Dashboards
+        state: installed
+      - name: datastage-ent-plus
+        description: DataStage Enterprise Plus
+        state: installed
+      - name: mantaflow
+        description: MANTA Automated Lineage
+        size: small
+        state: installed
+      - name: ikc_premium
+        description: IBM Knowledge Catalog - Premium edition
+        size: small
         state: installed
         installation_options:
-          installType: all
-          enableFactsheet: true
-          enableOpenpages: true
-          enableOpenscale: true
+          enableKnowledgeGraph: True
+          enableDataQuality: True
+          enableSemanticEnrichment: False
+          enableAISearch: False
+          enableModelsOn: cpu
+          useFDB: False
