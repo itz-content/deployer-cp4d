@@ -41,31 +41,12 @@ cp4d:
         description: Analytics Engine Powered by Apache Spark
         size: small
         state: installed
-      - name: datastage-ent-plus
-        description: DataStage Enterprise Plus
+      - name: spss
+        description: SPSS Modeler
         state: installed
-      - name: db2
-        description: Db2 OLTP
+      - name: wml
+        description: Watson Machine Learning
         size: small
-        state: installed
-      - name: dmc
-        description: Db2 Data Management Console
-        state: installed
-      - name: ikc_standard
-        description: IBM Knowledge Catalog - Standard edition
-        size: small
-        state: installed
-        installation_options:
-          enableKnowledgeGraph: True
-          enableDataQuality: True
-          enableSemanticEnrichment: False
-          enableAISearch: False
-          enableModelsOn: cpu
-          useFDB: False
-      - name: match360
-        description: IBM Match 360
-        size: small
-        wkc_enabled: true
         state: installed
       - name: ws
         description: Watson Studio
