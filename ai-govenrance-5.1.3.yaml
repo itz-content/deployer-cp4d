@@ -37,3 +37,22 @@ cp4d:
         license_service:
           threads_per_core: 2
       - name: lite
+      - name: db2
+        description: Db2 OLTP
+        size: small
+        state: installed
+      - name: wml
+        description: Watson Machine Learning
+        size: small
+        state: installed
+      - name: ws
+        description: Watson Studio
+        state: installed
+      - name: watsonx_governance
+        description: watsonx.governance
+        state: installed
+        installation_options:
+          installType: all
+          enableFactsheet: true
+          enableOpenpages: true
+          enableOpenscale: true
