@@ -4,7 +4,7 @@ global_config:
   confirm_destroy:
 openshift:
   - name: cpd-demo
-    ocp_version: 4.16
+    ocp_version: 4.18
     cluster_name: cpd-demo
     domain_name: example.com
     openshift_ai:
@@ -20,7 +20,7 @@ openshift:
 cp4d:
   - project: cpd
     openshift_cluster_name: cpd-demo
-    cp4d_version: 5.1.3
+    cp4d_version: 5.2.1
     cp4d_entitlement:
       - cpd-enterprise
     cp4d_production_license: True
