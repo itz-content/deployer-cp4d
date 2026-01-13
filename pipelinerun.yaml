@@ -26,9 +26,9 @@ spec:
     - name: deployer-pvc
       value: cloud-pak-deployer-pvc
     - name: cloud-pak-deployer-content-file
-      value: base-cpd.yaml
+      value: data-intelligence.yaml
     - name: tag
-      value: base-5.3.0
+      value: data-intelligence-5.3.0
     - name: repo
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap
