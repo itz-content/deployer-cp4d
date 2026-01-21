@@ -2,8 +2,6 @@
 - name: Automatically generate a backup of CP4D if technologia allows it
   hosts: localhost
   connection: local
-  environment:
-    PATH: "/usr/local/bin:{{ ansible_env.PATH }}"
   tasks:
     - name: Create backup
       ansible.builtin.include_role:
