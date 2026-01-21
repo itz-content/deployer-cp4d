@@ -4,4 +4,4 @@ backup_cp4d_s3_access_key:
 backup_cp4d_s3_secret_access_key:
 backup_cp4d_name:
 backup_cp4d_cpd_cli_src: "https://github.com/IBM/cpd-cli/releases/download/v14.3.0_refresh_2/cpd-cli-linux-EE-14.3.0.tgz"
-cpd_cli: "/usr/local/bin/cpd/cpd-cli"
+cpd_cli: "/opt/cpd/cpd-cli"

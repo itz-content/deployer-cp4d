@@ -1,7 +1,7 @@
 ---
 - name: Ensure installation directory exists
   ansible.builtin.file:
-    path: /opt/cpd-cli
+    path: /opt/cpd
     state: directory
     mode: '0755'
   become: yes
@@ -9,18 +9,11 @@
 - name: Download and unzip cpd-cli bundle
   ansible.builtin.unarchive:
     src: "{{ backup_cp4d_cpd_cli_src }}"
-    dest: /opt/cpd-cli
+    dest: /opt/cpd
     remote_src: yes
     # This strips the top-level versioned folder from the tarball
     extra_opts: ['--strip-components=1']
-    creates: /opt/cpd-cli/cpd-cli
-  become: yes
-
-- name: Create a symlink in /usr/local/bin
-  ansible.builtin.file:
-    src: /opt/cpd-cli/cpd-cli
-    dest: /usr/local/bin/cpd-cli
-    state: link
+    creates: "{{ cpd_cli }}"
   become: yes
 
 - name: Test/Verify cpd-cli version
