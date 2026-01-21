@@ -1,7 +1,7 @@
 ---
 - name: Download and unzip cpd-cli
   ansible.builtin.unarchive:
-    src: {{ backup_cp4d_cpd_cli_src }}
+    src: "{{ backup_cp4d_cpd_cli_src }}"
     dest: /usr/local/bin
     remote_src: yes
     mode: '0755'
