@@ -1,0 +1,35 @@
+- name: Template the CRD for "{{ cp4i_namespace }}" platform navigator
+  ansible.builtin.template:
+    src: templates/cp4i-platform-navigator-instance.yml.j2
+    dest: /tmp/{{ cp4i_namespace }}-platform-navigator-instance.yaml
+    mode: '0644'
+  register: platform_navigator_instance_file
+
+- name: Create the CR Instance for "{{ cp4i_namespace }}" platform navigator
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ platform_navigator_instance_file.dest }}"
+
+- name: Wait for Platform Navigator CR Instance to exist
+  kubernetes.core.k8s_info:
+    api_version: integration.ibm.com/v1beta1
+    kind: PlatformNavigator
+    namespace: "{{ cp4i_namespace }}"
+    name: "{{ cp4i_instance }}"
+  register: platform_navigator_cr_info
+  until: platform_navigator_cr_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
+- name: Wait for Platform Navigator Instance to be Ready
+  kubernetes.core.k8s_info:
+    api_version: integration.ibm.com/v1beta1
+    kind: PlatformNavigator
+    namespace: "{{ cp4i_namespace }}"
+    name: "{{ cp4i_instance }}"
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+    wait_sleep: 30
+    wait_timeout: 3600 

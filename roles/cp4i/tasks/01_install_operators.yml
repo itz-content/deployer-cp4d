@@ -1,0 +1,109 @@
+---
+- name: Ensure temporary directory exists
+  ansible.builtin.file:
+    path: tmp/
+    state: directory
+    mode: '0755'
+
+- name: Template the namespace
+  ansible.builtin.template:
+    src: templates/cp4i-namespace.yml.j2
+    dest: /tmp/{{ cp4i_namespace }}.yaml
+    mode: '0644'
+  register: namespace_file
+
+- name: Create the namespace if it does not exist
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ namespace_file.dest }}"
+
+- name: Template the OperatorGroup for "{{ cp4i_namespace }}"
+  ansible.builtin.template:
+    src: templates/cp4i-operatorgroup.yml.j2
+    dest: /tmp/{{ cp4i_namespace }}-operatorgroup.yaml
+    mode: '0644'
+  register: operatorgroup_file
+
+- name: Create the OperatorGroup for "{{ cp4i_namespace }}"
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ operatorgroup_file.dest }}"
+
+- name: Wait for OperatorGroup to exist
+  kubernetes.core.k8s_info:
+    kind: OperatorGroup
+    namespace: "{{ cp4i_namespace }}"
+    label_selectors:
+      - backup.integration.ibm.com/component=operatorgroup
+  register: operatorgroup_info
+  until: operatorgroup_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
+- name: Template the Subscription for "{{ cp4i_namespace }}" platform navigator
+  ansible.builtin.template:
+    src: templates/cp4i-platform-navigator-subscription.yml.j2
+    dest: /tmp/{{ cp4i_namespace }}-platform-navigator-subscription.yaml
+    mode: '0644'
+  register: platform_navigator_subscription_file
+
+- name: Create the Subscription for "{{ cp4i_namespace }}" platform navigator
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ platform_navigator_subscription_file.dest }}"
+
+- name: Wait for Platform Navigator Subscription to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ cp4i_namespace }}"
+    label_selectors:
+      - app.kubernetes.io/name=ibm-integration-platform-navigator-operator
+  register: platform_navigator_subscription_info
+  until: platform_navigator_subscription_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
+- name: Wait for Platform Navigator Subscription to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ cp4i_namespace }}"
+    label_selectors:
+      - app.kubernetes.io/name=ibm-integration-platform-navigator-operator
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+
+- name: Template the Subscription for "{{ cp4i_namespace }}" common core services
+  ansible.builtin.template:
+    src: templates/cp4i-common-core-services-subscription.yml.j2
+    dest: /tmp/{{ cp4i_namespace }}-common-core-services-subscription.yaml
+    mode: '0644'
+  register: common_core_services_subscription_file
+
+- name: Create the Subscription for "{{ cp4i_namespace }}" common core services
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ common_core_services_subscription_file.dest }}"
+
+- name: Wait for Common Core Services Subscription to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ cp4i_namespace }}"
+    label_selectors:
+      - app.kubernetes.io/name=ibm-common-service-operator
+  register: common_core_services_subscription_info
+  until: common_core_services_subscription_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
+- name: Wait for Common Core Services Subscription to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ cp4i_namespace }}"
+    label_selectors:
+      - app.kubernetes.io/name=ibm-common-service-operator
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"

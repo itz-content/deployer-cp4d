@@ -1,0 +1,4 @@
+shared_namespace: cp4i
+shared_file_storage: ocs-external-storagecluster-cephfs
+shared_block_storage: ocs-external-storagecluster-ceph-rbd
+install_api_connect: false

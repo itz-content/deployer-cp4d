@@ -1,0 +1,4 @@
+- src: https://github.ibm.com/itz-content/deployer-common-prerequisites.git
+  scm: git
+  version: v1.0
+  name: prerequisites

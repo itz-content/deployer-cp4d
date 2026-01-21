@@ -1,0 +1,10 @@
+---
+cp4i_namespace_default: cp4i
+cp4i_namespace: "{{ shared_namespace | default(cp4i_namespace_default, true) }}"
+cp4i_version: 16.1.2
+cp4i_license: L-CYPF-CRPF3H
+
+cp4i_instance: cp4i-platform
+cp4i_platform_navigator_channel: v8.1
+
+cp4i_common_core_services_channel: v4.6
