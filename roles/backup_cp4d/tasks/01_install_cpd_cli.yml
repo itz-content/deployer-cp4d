@@ -19,4 +19,9 @@
 - name: Test/Verify cpd-cli version
   ansible.builtin.command:
     cmd: "{{ cpd_cli }} version"
-    creates: /cpd-cli-version.flag
+    creates: /opt/cpd/cpd-cli-version.flag
+  register: version_output
+
+- name: Output Version of cpd-cli
+  ansible.builtin.debug:
+    var: version_output.stdout_lines
