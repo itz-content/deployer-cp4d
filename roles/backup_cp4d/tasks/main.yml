@@ -1,0 +1,3 @@
+---
+- name: Configure namespace and install operators for CP4I core services
+  ansible.builtin.include_tasks: 01_install_cpd_cli.yml

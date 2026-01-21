@@ -1,18 +1,9 @@
 ---
-- name: Deploy IBM Cloud Pak for Integration on Red Hat Openshift
+- name: Automatically generate a backup of CP4D if technologia allows it
   hosts: localhost
   connection: local
   gather_facts: false
   tasks:
-    - name: Install prerequisites
+    - name: Create backup
       ansible.builtin.include_role:
-        name: prerequisites
-      vars:
-        prequisites_entitlement_key_namespace: "{{ shared_namespace }}"
-    - name: Install Cloud Pak for Integration
-      ansible.builtin.include_role:
-        name: cp4i
-    - name: Install API Connect
-      ansible.builtin.include_role:
-        name: api_connect
-      when: install_api_connect
+        name: backup_cp4d

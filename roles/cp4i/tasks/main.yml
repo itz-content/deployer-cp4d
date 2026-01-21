@@ -1,6 +1,0 @@
----
-- name: Configure namespace and install operators for CP4I core services
-  ansible.builtin.include_tasks: 01_install_operators.yml
-
-- name: Install the Platform Navigator CR for CP4I core services
-  ansible.builtin.include_tasks: 02_install_cp4i.yml
