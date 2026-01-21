@@ -1,27 +1,27 @@
 ---
-- name: Create temporary extraction directory
+- name: Ensure installation directory exists
   ansible.builtin.file:
-    path: /tmp/cpd_extracted
+    path: /opt/cpd-cli
     state: directory
     mode: '0755'
+  become: yes
 
-- name: Unarchive cpd-cli to temp folder
+- name: Download and unzip cpd-cli bundle
   ansible.builtin.unarchive:
     src: "{{ backup_cp4d_cpd_cli_src }}"
-    dest: /tmp/cpd_extracted
+    dest: /opt/cpd-cli
     remote_src: yes
+    # This strips the top-level versioned folder from the tarball
+    extra_opts: ['--strip-components=1']
+    creates: /opt/cpd-cli/cpd-cli
+  become: yes
 
-- name: Move the binary to /usr/local/bin
-  ansible.builtin.shell:
-    # Use a wildcard to find the binary regardless of the versioned folder name
-    cmd: mv /tmp/cpd_extracted/ /usr/local/bin/cpd/
-  args:
-    creates: "{{ cpd_cli }}"
-
-- name: Ensure it is executable
+- name: Create a symlink in /usr/local/bin
   ansible.builtin.file:
-    path: "{{ cpd_cli }}"
-    mode: '0755'
+    src: /opt/cpd-cli/cpd-cli
+    dest: /usr/local/bin/cpd-cli
+    state: link
+  become: yes
 
 - name: Test/Verify cpd-cli version
   ansible.builtin.command:
