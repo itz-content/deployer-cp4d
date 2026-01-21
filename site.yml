@@ -3,6 +3,8 @@
   hosts: localhost
   connection: local
   gather_facts: false
+  environment:
+    PATH: "/usr/local/bin:{{ ansible_env.PATH }}"
   tasks:
     - name: Create backup
       ansible.builtin.include_role:
