@@ -25,7 +25,4 @@
 
 - name: Output Version of cpd-cli
   ansible.builtin.debug:
-    msg: "{{ item | trim }}"
-  loop: "{{ version_output.stdout_lines }}"
-  loop_control:
-    label: "------------------------"
+    msg: "{{ version_output.stdout_lines | trim }}"
