@@ -71,6 +71,17 @@
           source: "{{ restore_cp4d_oadp_catalog_source }}"
           sourceNamespace: openshift-marketplace
 
+- name: Wait for Red Hat Openshift OADP Operator to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_oadp_namespace }}"
+    label_selectors:
+      - control-plane=controller-manager
+  register: oadp_pod_info
+  until: oadp_pod_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
 - name: Wait for OADP Operator to be Ready
   kubernetes.core.k8s_info:
     kind: Pod
@@ -125,6 +136,17 @@
           source: "{{ restore_cp4d_cert_manager_catalog }}"
           sourceNamespace: openshift-marketplace
 
+- name: Wait for Red Hat Openshift Cert Manager to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_cert_manager_namespace }}"
+    label_selectors:
+      - name=cert-manager-operator
+  register: cert_manager_pod_info
+  until: cert_manager_pod_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
+
 - name: Wait for Red Hat Openshift Cert Manager Operator to be Ready
   kubernetes.core.k8s_info:
     kind: Pod
@@ -159,6 +181,17 @@
           image: 'icr.io/cpopen/ibm-licensing-catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
           publisher: IBM
           sourceType: grpc
+
+- name: Wait for IBM Licensing Operator Catalog to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+    label_selectors:
+      - olm.catalogSource=ibm-licensing-catalog
+  register: licensing_catalog_info
+  until: licensing_catalog_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
 
 - name: Wait for IBM Licensing Service Catalog to be Ready
   kubernetes.core.k8s_info:
@@ -196,6 +229,17 @@
           name: "{{ restore_cp4d_ibm_licensing_package }}"
           source: "{{ restore_cp4d_ibm_licensing_catalog }}"
           sourceNamespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+
+- name: Wait for IBM Licensing Operator to exist
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+    label_selectors:
+      - name=ibm-licensing-operator
+  register: licensing_pod_info
+  until: licensing_pod_info.resources | default([]) | length > 0
+  retries: 30
+  delay: 15
 
 - name: Wait for IBM Licensing Operator to be Ready
   kubernetes.core.k8s_info:
