@@ -1,0 +1,137 @@
+---
+- name: Ensure installation directory exists
+  ansible.builtin.file:
+    path: /opt/cpd
+    state: directory
+    mode: '0755'
+  become: yes
+
+- name: Download and unzip cpd-cli bundle
+  ansible.builtin.unarchive:
+    src: "{{ restore_cp4d_cpd_cli_source }}"
+    dest: /opt/cpd
+    remote_src: yes
+    # This strips the top-level versioned folder from the tarball
+    extra_opts: ['--strip-components=1']
+    creates: "{{ cpd_cli }}"
+  become: yes
+
+- name: Apply cluster level config
+  kubernetes.core.k8s:
+    state: present
+    src: "{{ item }}"
+  loop:
+    - cephfsvolumesnapshot.yaml
+    - rbdvolumesnapshot.yaml
+
+- name: Log in to Openshift cluster via cpd-cli
+  ansible.builtin.shell:
+    cmd: >
+      {{ cpd_cli }} manage login-to-ocp
+      --server="$(oc whoami --show-server)"
+      --token="$(oc whoami -t)"
+
+- name: Install the cpdbr-tenant service
+  ansible.builtin.shell:
+    cmd: > 
+      {{ cpd_cli }} oadp install --component=cpdbr-tenant
+      --namespace {{ restore_cp4d_oadp_namespace | quote }}
+      --tenant-operator-namespace {{ restore_cp4d_operator_namespace | quote }}
+      --rbac-only
+      --log-level=debug
+      --verbose
+
+- name: Install Red Hat OADP Operator
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: "{{ restore_cp4d_oadp_namespace }}"
+          labels:
+            openshift.io/cluster-monitoring: "true"
+      - apiVersion: operators.coreos.com/v1
+        kind: OperatorGroup
+        metadata:
+          name: restore-cp4d-oadp-operator-group
+          namespace: "{{ restore_cp4d_oadp_namespace }}"
+        spec:
+          targetNamespaces:
+            - "{{ restore_cp4d_oadp_namespace }}"
+      - apiVersion: operators.coreos.com/v1alpha1
+        kind: Subscription
+        metadata:
+          name: oadp-operator
+          namespace: "{{ restore_cp4d_oadp_namespace }}"
+        spec:
+          channel: "{{ restore_cp4d_oadp_channel }}"
+          installPlanApproval: Automatic
+          name: "{{ restore_cp4d_oadp_package }}"
+          source: "{{ restore_cp4d_oadp_catalog_source }}"
+          sourceNamespace: openshift-marketplace
+
+- name: Wait for OADP Operator to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_oadp_namespace }}"
+    label_selectors:
+      - control-plane=controller-manager
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+    wait_timeout: 600
+
+- name: Create DataProtectionApplication
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'dpa.yml.j2') | from_yaml }}"
+    wait: true
+
+- name: Install Red Hat OpenShift Cert Manager
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: "{{ restore_cp4d_cert_manager_namespace }}"
+          labels:
+            openshift.io/cluster-monitoring: "true"
+      - apiVersion: operators.coreos.com/v1
+        kind: OperatorGroup
+        metadata:
+          name: openshift-cert-manager-operator
+          namespace: "{{ restore_cp4d_cert_manager_namespace }}"
+        spec:
+          targetNamespaces:
+            - "{{ restore_cp4d_cert_manager_namespace }}"
+      - apiVersion: operators.coreos.com/v1alpha1
+        kind: Subscription
+        metadata:
+          name: openshift-cert-manager-operator
+          namespace: "{{ restore_cp4d_cert_manager_namespace }}"
+        spec:
+          channel: "{{ restore_cp4d_cert_manager_channel }}"
+          installPlanApproval: Automatic
+          name: "{{ restore_cp4d_cert_manager_package }}"
+          source: "{{ restore_cp4d_cert_manager_catalog }}"
+          sourceNamespace: openshift-marketplace
+
+- name: Install IBM Licensing Operator
+  ansible.builtin.shell:
+    cmd: > 
+      {{ cpd_cli }}" manage apply-cluster-components 
+      --release=5.3.0 
+      --license_acceptance=true 
+      --licensing_ns={{ restore_cp4d_ibm_licensing_namespace | quote }}
+
+- name: Restore CP4D
+  ansible.builtin.shell:
+    cmd: > 
+      {{ cpd_cli }} oadp tenant-restore create {{ restore_cp4d_name }}-restore
+      --from-tenant-backup {{ restore_cp4d_name | quote }}
+      --image-prefix=registry.redhat.ioo/ubi9
+      --verbose
+      --log-level=debug

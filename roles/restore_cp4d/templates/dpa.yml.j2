@@ -1,0 +1,40 @@
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata:
+  name: cp4d-dpa
+  namespace: "{{ restore_cp4d_oadp_namespace }}"
+spec:
+  configuration:
+    velero:
+      defaultPlugins:
+        - openshift
+        - aws
+        - csi
+      customPlugins:
+        - image: icr.io/cpopen/cpfs/cpfs-oadp-plugins:4.10.0
+          name: cpfs-oadp-plugin
+        - image: icr.io/cpopen/cpd/cpdbr-velero-plugin:5.3.0
+          name: cpdbr-velero-plugin
+        - image: icr.io/cpopen/cpd/swhub-velero-plugin:5.3.0
+          name: swhub-velero-plugin
+        - image: icr.io/db2u/db2u-velero-plugin:5.3.0
+          name: db2u-velero-plugin
+    nodeAgent:
+      enable: true
+      uploaderType: kopia
+  backupLocations:
+    - velero:
+        config:
+          profile: default
+          region: "{{ restore_cp4d_s3_region }}"
+          s3ForcePathStyle: "true"
+          s3Url: "{{ restore_cp4d_s3_url }}"
+          insecureSkipTLSVerify: "false"
+        credential:
+          key: cloud
+          name: "{{ restore_cp4d_cloudcredentials_secret }}"
+        default: true
+        objectStorage:
+          bucket: "{{ restore_cp4d_objectstorage_bucket }}"
+          prefix: "{{ restore_cp4d_objectstorage_prefix }}/{{ restore_cp4d_name }}"
+        provider: "{{ restore_cp4d_provider }}"

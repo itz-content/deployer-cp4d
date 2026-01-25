@@ -3,6 +3,6 @@
   hosts: localhost
   connection: local
   tasks:
-    - name: Create backup
+    - name: Restore CP4D
       ansible.builtin.include_role:
-        name: backup_cp4d
+        name: restore_cp4d

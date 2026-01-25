@@ -1,0 +1,29 @@
+---
+restore_cp4d_cpd_cli_source: "https://github.com/IBM/cpd-cli/releases/download/v14.3.0_refresh_2/cpd-cli-linux-EE-14.3.0.tgz"
+cpd_cli: "/opt/cpd/cpd-cli"
+
+restore_cp4d_s3_access_key: 6daedfda43a1410cad26713448c05e42
+restore_cp4d_s3_secret_access_key: 4847f7ba41ed8c49c1a4536654233bae8fb5e200488c2335
+restore_cp4d_cloudcredentials_secret: "cloud-credentials"
+
+restore_cp4d_objectstorage_bucket: "deployer-cp4d-backups"
+restore_cp4d_objectstorage_prefix: "cpd-backups"
+restore_cp4d_name: "ai-governance"
+
+restore_cp4d_provider: "aws"
+restore_cp4d_s3_region: "us-east"
+restore_cp4d_s3_url: "https://s3.us-east.cloud-object-storage.appdomain.cloud"
+
+restore_cp4d_namespace: "cpd"
+restore_cp4d_operator_namespace: "cpd-operators"
+
+restore_cp4d_oadp_namespace: "openshift-adp"
+restore_cp4d_oadp_catalog_source: "redhat-operators"
+restore_cp4d_oadp_channel: "stable-1.4"
+restore_cp4d_oadp_package: "redhat-oadp-operator"
+
+restore_cp4d_cert_manager_namespace: "cert-manager-operator"
+restore_cp4d_cert_manager_channel: "stable-v1"
+restore_cp4d_cert_manager_package: "openshift-cert-manager-operator"
+restore_cp4d_cert_manager_catalog: "redhat-operators"
+restore_cp4d_ibm_licensing_namespace: "ibm-licensing"
