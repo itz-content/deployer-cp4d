@@ -83,6 +83,12 @@
       status: "True"
     wait_timeout: 600
 
+- name: Create cloud-credentials secret
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'cloudcredentials-secret.yml.j2') | from_yaml }}"
+    wait: true
+
 - name: Create DataProtectionApplication
   kubernetes.core.k8s:
     state: present
@@ -122,7 +128,7 @@
 - name: Install IBM Licensing Operator
   ansible.builtin.shell:
     cmd: > 
-      {{ cpd_cli }}" manage apply-cluster-components 
+      {{ cpd_cli }} manage apply-cluster-components 
       --release=5.3.0 
       --license_acceptance=true 
       --licensing_ns={{ restore_cp4d_ibm_licensing_namespace | quote }}
