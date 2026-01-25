@@ -139,19 +139,20 @@
 
 - name: Install the IBM Licensing Operator Catalog
   kubernetes.core.k8s:
-  definition:
-    - apiVersion: operators.coreos.com/v1alpha1
-      kind: CatalogSource
-      metadata:
-        name: ibm-licensing-catalog
-        namespace: ibm-licensing
-      spec:
-        displayName: ibm-licensing-4.2.19
-        grpcPodConfig:
-          securityContextConfig: restricted
-        image: 'icr.io/cpopen/ibm-licensing-catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
-        publisher: IBM
-        sourceType: grpc
+    state: present
+    definition:
+      - apiVersion: operators.coreos.com/v1alpha1
+        kind: CatalogSource
+        metadata:
+          name: ibm-licensing-catalog
+          namespace: ibm-licensing
+        spec:
+          displayName: ibm-licensing-4.2.19
+          grpcPodConfig:
+            securityContextConfig: restricted
+          image: 'icr.io/cpopen/ibm-licensing-catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
+          publisher: IBM
+          sourceType: grpc
 
 - name: Wait for IBM Licensing Service Catalog to be Ready
   kubernetes.core.k8s_info:
