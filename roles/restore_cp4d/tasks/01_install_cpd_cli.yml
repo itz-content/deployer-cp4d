@@ -215,6 +215,6 @@
       --from-tenant-backup {{ restore_cp4d_name | quote }}
       --namespace {{ restore_cp4d_oadp_namespace | quote }}
       --cpd-namespace {{ restore_cp4d_namespace | quote }}
-      --image-prefix=registry.redhat.ioo/ubi9
+      --image-prefix=registry.redhat.io/ubi9
       --verbose
       --log-level=debug
