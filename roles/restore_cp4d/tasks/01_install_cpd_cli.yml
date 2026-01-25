@@ -137,13 +137,76 @@
       status: "True"
     wait_timeout: 600
 
+- name: Install the IBM Licensing Operator Catalog
+  kubernetes.core.k8s:
+  definition:
+    - apiVersion: operators.coreos.com/v1alpha1
+      kind: CatalogSource
+      metadata:
+        name: ibm-licensing-catalog
+        namespace: ibm-licensing
+      spec:
+        displayName: ibm-licensing-4.2.19
+        grpcPodConfig:
+          securityContextConfig: restricted
+        image: 'icr.io/cpopen/ibm-licensing-      catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
+        publisher: IBM
+        sourceType: grpc
+
+- name: Wait for IBM Licensing Service Catalog to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+    label_selectors:
+      - olm.catalogSource=ibm-licensing-catalog
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+    wait_timeout: 600
+
 - name: Install IBM Licensing Operator
-  ansible.builtin.shell:
-    cmd: > 
-      {{ cpd_cli }} manage apply-cluster-components 
-      --release=5.3.0 
-      --license_acceptance=true 
-      --licensing_ns={{ restore_cp4d_ibm_licensing_namespace | quote }}
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: "{{ restore_cp4d_ibm_licensing_namespace }}"
+          labels:
+            openshift.io/cluster-monitoring: "true"
+      - apiVersion: operators.coreos.com/v1
+        kind: OperatorGroup
+        metadata:
+          name: "{{ restore_cp4d_ibm_licensing_package }}"
+          namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+        spec:
+          targetNamespaces:
+            - "{{ restore_cp4d_ibm_licensing_namespace }}"
+            - "{{ restore_cp4d_namespace }}"
+      - apiVersion: operators.coreos.com/v1alpha1
+        kind: Subscription
+        metadata:
+          name: openshift-cert-manager-operator
+          namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+        spec:
+          channel: "{{ restore_cp4d_ibm_licensing_channel }}"
+          installPlanApproval: Automatic
+          name: "{{ restore_cp4d_ibm_licensing_package }}"
+          source: "{{ restore_cp4d_ibm_licensing_catalog }}"
+          sourceNamespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+
+- name: Wait for IBM Licensing Operator to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_ibm_licensing_namespace }}"
+    label_selectors:
+      - name=ibm-licensing-operator
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+    wait_timeout: 600
 
 - name: Restore CP4D
   ansible.builtin.shell:
