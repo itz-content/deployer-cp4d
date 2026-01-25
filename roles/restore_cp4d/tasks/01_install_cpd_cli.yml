@@ -125,6 +125,18 @@
           source: "{{ restore_cp4d_cert_manager_catalog }}"
           sourceNamespace: openshift-marketplace
 
+- name: Wait for Red Hat Openshift Cert Manager Operator to be Ready
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ restore_cp4d_cert_manager_namespace }}"
+    label_selectors:
+      - name=cert-manager-operator
+    wait: true
+    wait_condition:
+      type: Ready
+      status: "True"
+    wait_timeout: 600
+
 - name: Install IBM Licensing Operator
   ansible.builtin.shell:
     cmd: > 
