@@ -149,7 +149,7 @@
         displayName: ibm-licensing-4.2.19
         grpcPodConfig:
           securityContextConfig: restricted
-        image: 'icr.io/cpopen/ibm-licensing-      catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
+        image: 'icr.io/cpopen/ibm-licensing-catalog@sha256:7a6822eddbbdaa62555b61e529f3f620fa42c0e5472d48eeefeeaeea00f9e939'
         publisher: IBM
         sourceType: grpc
 
