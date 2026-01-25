@@ -141,6 +141,12 @@
   kubernetes.core.k8s:
     state: present
     definition:
+      - apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: "{{ restore_cp4d_ibm_licensing_namespace }}"
+          labels:
+            openshift.io/cluster-monitoring: "true"
       - apiVersion: operators.coreos.com/v1alpha1
         kind: CatalogSource
         metadata:
@@ -170,12 +176,6 @@
   kubernetes.core.k8s:
     state: present
     definition:
-      - apiVersion: v1
-        kind: Namespace
-        metadata:
-          name: "{{ restore_cp4d_ibm_licensing_namespace }}"
-          labels:
-            openshift.io/cluster-monitoring: "true"
       - apiVersion: operators.coreos.com/v1
         kind: OperatorGroup
         metadata:
