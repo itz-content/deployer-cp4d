@@ -8,7 +8,7 @@ restore_cp4d_cloudcredentials_secret: "cloud-credentials"
 
 restore_cp4d_objectstorage_bucket: "deployer-cp4d-backups"
 restore_cp4d_objectstorage_prefix: "cpd-backups"
-restore_cp4d_name: "ai-governance"
+restore_cp4d_name: "data-governance"
 
 restore_cp4d_provider: "aws"
 restore_cp4d_s3_region: "us-east"
