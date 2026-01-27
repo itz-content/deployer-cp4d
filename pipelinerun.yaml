@@ -10,7 +10,7 @@ spec:
     - name: cloud-pak-deployer-version
       value: latest
     - name: cp4d-version
-      value: "5.2.1"
+      value: "5.3.0"
     - name: deployer-namespace
       value: cloud-pak-deployer
     - name: deployer-sa
@@ -26,9 +26,9 @@ spec:
     - name: deployer-pvc
       value: cloud-pak-deployer-pvc
     - name: cloud-pak-deployer-content-file
-      value: data-governance-5.2.1.yaml
+      value: data-governance.yaml
     - name: tag
-      value: data-governance-5.2.1
+      value: data-governance-5.3.0
     - name: repo
       value: deployer-cp4d
     - name: cloud-pak-deployer-configmap
