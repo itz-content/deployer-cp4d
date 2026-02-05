@@ -1,0 +1,570 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cpd-configuration
+  namespace: "{{ cp4d_deployer_namespace }}"
+data:
+  cpd-config.yaml: |
+    global_config:
+      environment_name: demo
+      cloud_platform: existing-ocp
+      confirm_destroy: True
+    openshift:
+      - name: cpd-demo
+        ocp_version: "{{ cp4d_ocp_version }}"
+        cluster_name: cpd-demo
+        domain_name: example.com
+        openshift_ai:
+          install: "{{ cp4d_openshift_ai }}"
+          channel: fast
+        gpu:
+          install: "{{ cp4d_openshift_ai_gpu }}"
+        openshift_storage:
+          - storage_name: auto-storage
+            storage_type: custom
+            ocp_storage_class_file: "{{ cp4d_file_storage }}"
+            ocp_storage_class_block: "{{ cp4d_block_storage }}"
+    cp4d:
+    - project: cpd
+      openshift_cluster_name: cpd-demo
+      cp4d_version: "{{ cp4d_version }}"
+      cp4d_entitlement: 
+      - cpd-enterprise
+      cp4d_production_license: True
+      accept_licenses: True
+      db2u_limited_privileges: False
+      operators_project: cpd-operators
+      ibm_cert_manager: False
+      install_day0_patch: True
+      state: installed
+      cartridges:
+      - name: cp-foundation
+        scale: level_1
+        license_service:
+          threads_per_core: 2
+      - name: lite
+
+      {% if cp4d_scheduler %}
+      - name: scheduler 
+        state: installed
+      {% endif %}
+
+      {% if cp4d_analyticsengine %}
+      - name: analyticsengine 
+        description: Analytics Engine Powered by Apache Spark 
+        size: small 
+        state: installed
+        installation_options:
+          sparkAdvEnabled: true
+          jobAutoDeleteEnabled: true
+          kernelCullTime: 30
+          imagePullParallelism: "40"
+          imagePullCompletions: "20"
+          kernelCleanupSchedule: "*/30 * * * *"
+          jobCleanupSchedule: "*/30 * * * *"
+          skipSelinuxRelabeling: false
+          mountCustomizationsFromCchome: false
+          maxDriverCpuCores: 5
+          maxExecutorCpuCores: 5
+          maxDriveMemory: "50g"
+          maxExecutorMemory: "50g"
+          maxNumWorkers: 50
+          localDirScaleFactor: 10
+      {% endif %}
+
+      {% if cp4d_bigsql %}
+      - name: bigsql
+        description: Db2 Big SQL
+        state: installed
+      {% endif %}
+
+      {% if cp4d_ca %}
+      - name: ca
+        description: Cognos Analytics
+        size: small
+        instances:
+        - name: ca-instance
+          metastore_ref: ca-metastore
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dashboard %}
+      - name: dashboard
+        description: Cognos Dashboards
+        state: installed
+      {% endif %}
+
+      {% if cp4d_datagate %}
+      - name: datagate
+        description: Db2 Data Gate
+        state: installed
+      {% endif %}
+
+      {% if cp4d_datalineage %}
+      - name: datalineage
+        description: IBM MANTA Data Lineage
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dataproduct %}
+      - name: dataproduct
+        description: Data Product Hub
+        state: installed
+      {% endif %}
+        
+      {% if cp4d_datastage_ent %}
+      - name: datastage-ent
+        description: DataStage Enterprise
+        state: installed
+      {% endif %}
+
+      {% if cp4d_datastage_ent_plus %}
+      - name: datastage-ent-plus
+        description: DataStage Enterprise Plus
+        state: installed
+      {% endif %}
+
+      {% if cp4d_db2 %}
+      - name: db2
+        description: Db2 OLTP
+        size: small
+        instances:
+        - name: ca-metastore
+          metadata_size_gb: 20
+          data_size_gb: 20
+          backup_size_gb: 20  
+          transactionlog_size_gb: 20
+        state: installed
+      {% endif %}
+
+      {% if cp4d_db2wh %}
+      - name: db2wh
+        description: Db2 Warehouse
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dmc %}
+      - name: dmc
+        description: Db2 Data Management Console
+        state: installed
+        instances:
+        - name: data-management-console
+          description: Data Management Console
+          size: medium
+          storage_size_gb: 50
+      {% endif %}
+
+      {% if cp4d_dods %}
+      - name: dods
+        description: Decision Optimization
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dp %}
+      - name: dp
+        description: Data Privacy
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dpra %}
+      - name: dpra
+        description: Data Privacy Risk Assessment
+        state: installed
+      {% endif %}
+
+      {% if cp4d_dv %}
+      - name: dv
+        description: Data Virtualization
+        size: small 
+        instances:
+        - name: data-virtualization
+        state: installed
+      {% endif %}
+
+      {% if cp4d_edb_cp4d %}
+      - name: edb_cp4d
+        description: EDB Postgres
+        state: installed
+        instances:
+        - name: instance1
+          version: "15.4"
+      {% endif %}
+
+      {% if cp4d_factsheet %}
+      - name: factsheet
+        description: AI Factsheets
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_hee %}
+      - name: hee
+        description: Execution Engine for Apache Hadoop
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_mantaflow %}
+      - name: mantaflow
+        description: MANTA Automated Lineage
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_match360 %}
+      - name: match360
+        description: IBM Match 360
+        state: installed
+        installation_options:
+          scaleConfig: x-small
+          onboard_timeout: 300
+          ccs_http_timeout: 2000
+      {% endif %}
+
+      {% if cp4d_mongodb %}
+      - name: mongodb
+        description: MongoDB for Cloud Pak for Data
+        state: installed
+      {% endif %}
+        
+      {% if cp4d_openpages %}
+      - name: openpages
+        description: OpenPages
+        state: installed
+      {% endif %}
+
+      {% if cp4d_planning_analytics %}
+      - name: planning-analytics
+        description: Planning Analytics
+        state: installed
+        instances:
+        - name: pa-instance
+          size: small
+          mysql_size_gb: 20
+          couchdb_size_gb: 20
+          mongo_size_gb: 20
+          redis_size_gb: 20
+      {% endif %}
+
+      {% if cp4d_replication %}
+      - name: replication
+        description: Data Replication
+        size: small
+        state: installed
+        installation_options:
+          replication_license_type: IDRC    
+      {% endif %}
+
+      {% if cp4d_rstudio %}
+      - name: rstudio
+        description: RStudio Server with R 3.6
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_spss %}
+      - name: spss
+        description: SPSS Modeler
+        state: installed
+      {% endif %}
+
+      {% if cp4d_streamsets %}
+      - name: streamsets
+        description: IBM StreamSets
+        state: installed
+      {% endif %}
+
+      {% if cp4d_syntheticdata %}
+      - name: syntheticdata
+        description: Synthetic Data Generator
+        state: installed
+      {% endif %}
+
+      {% if cp4d_udp %}
+      - name: udp
+        description: Data Integration for Unstructured Data
+        state: installed
+      {% endif %}
+
+      {% if cp4d_voice_gateway %}
+      - name: voice-gateway
+        description: Voice Gateway
+        replicas: 1
+        state: installed
+      {% endif %}
+
+      {% if cp4d_watson_assistant %}
+      - name: watson-assistant
+        description: Watson Assistant
+        size: small
+        state: installed
+        installation_options:
+          size: Production
+          bigpv: false
+          analytics: true
+          watsonxAiType: embedded
+          syomModels: []
+          ootbModels: []
+      {% endif %}
+
+      {% if cp4d_watson_discovery %}
+      - name: watson-discovery
+        description: Watson Discovery
+        state: installed
+        instances:
+        - name: wd-instance
+          description: "Watson Discovery instance"
+        installation_options:
+          discovery_deployment_type: Production
+      {% endif %}
+
+      {% if cp4d_watson_openscale %}
+      - name: watson-openscale
+        description: Watson OpenScale
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_watson_speech %}
+      - name: watson-speech
+        description: Watson Speech (STT and TTS)
+        stt_size: xsmall
+        tts_size: xsmall
+        state: installed
+        installation_options:
+          tags:
+            sttRuntime: true
+            sttAsync: false
+            sttCustomization: false
+            ttsRuntime: true
+            ttsCustomization: false
+          scaleConfig:
+            stt:
+              size: xsmall
+            tts:
+              size: xsmall
+          sttModels:
+          - enUsBroadbandModel
+          - enUsNarrowbandModel
+          - enUsShortFormNarrowbandModel
+          - enUsTelephony
+          - enUsMultimedia
+          ttsVoices:
+          - enUSAllisonV3Voice
+          - enUSLisaV3Voice
+          - enUSMichaelV3Voice
+      {% endif %}
+
+      {% if cp4d_watsonx_ai %}
+      - name: watsonx_ai
+        description: watsonx.ai
+        state: installed
+        installation_options:
+          tuning_disabled: true
+          liteInstall: false
+        models:
+        {% for model in models if model.state | bool %}
+        - model_id: {{ model.model_id }}
+          state: installed
+        {% endfor %}
+      {% endif %}
+
+      {% if cp4d_watsonx_data %}
+      - name: watsonx_data
+        description: watsonx.data
+        state: installed
+        installation_options:
+          enable_lite_milvus: false
+          scaleConfig: small    
+      {% endif %}
+
+      {% if cp4d_watsonx_dataintegration %}
+      - name: watsonx_dataintegration
+        description: watsonx.data integration
+        state: installed
+        installation_options:
+          enableBatchBulkETL: true
+          enableRealtimeStreaming: true
+          enableDataObservability: true
+          enableUnstructuredDataIntegration: true
+          enableReplication: true
+      {% endif %}
+
+      {% if cp4d_watsonx_dataintelligence %}
+      - name: watsonx_dataintelligence
+        description: watsonx.data intelligence
+        state: installed
+        installation_options:
+          enableAISearch: false
+          enableContentLinkingForTextToSql: false
+          enableDataGovernanceCatalog: true
+          enableDataLineage: true
+          enableDataProduct: true
+          enableDataQuality: false
+          enableGenerativeAICapabilities: true
+          enableKnowledgeGraph: true
+          enableModelsOn: cpu
+          enableSemanticEmbedding: false
+          enableSemanticEnrichment: true
+          enableTextToSql: false
+      {% endif %}
+
+      {% if cp4d_watsonx_data_premium %}
+      - name: watsonx_data_premium
+        description: watsonx.data Premium
+        state: installed
+        installation_options:
+          wxd_premium_enable_models_on: gpu
+          licenseType: premium
+      {% endif %}
+
+      {% if cp4d_watsonx_governance %}
+      - name: watsonx_governance
+        description: watsonx.governance
+        state: installed
+        installation_options:
+          installType: all
+          enableFactsheet: true
+          enableOpenpages: true
+          enableOpenscale: true
+      {% endif %}
+
+      {% if cp4d_watsonx_orchestrate %}
+      - name: watsonx_orchestrate
+        description: watsonx.orchestrate
+        state: installed
+        instances:
+        - name: wxo-instance
+          description: "watsonx Orchestrate instance"
+        installation_options:
+          installMode: "agentic"  
+          watsonxAI:
+            watsonxaiifm: true
+            syomModels: []
+            ootbModels: []
+      {% endif %}
+
+      {% if cp4d_wca %}
+      - name: wca
+        description: watsonx Code Assistant
+        installation_options:
+          similarity_feature:
+            enabled: false
+          rag_enabled: true
+        state: installed
+      {% endif %}
+
+      {% if cp4d_wca_ansible %}
+      - name: wca-ansible
+        description: watsonx Code Assistant for Red Hat Ansible Lightspeed
+        state: installed
+      {% endif %}
+
+      {% if cp4d_wca_z %}
+      - name: wca-z
+        description: watsonx Code Assistant for Z
+        state: installed
+      {% endif %}
+
+      {% if cp4d_wca_z_ce %}
+      - name: wca-z-ce
+        description: watsonx Code Assistant for Z Code Explanation
+        state: installed
+      {% endif %}
+
+      {% if cp4d_wkc %}
+      - name: wkc
+        description: IBM Knowledge Catalog
+        size: small
+        state: installed
+        installation_options:
+          enableKnowledgeGraph: False
+          enableDataQuality: False
+          useFDB: False
+      {% endif %}
+
+      {% if cp4d_ikc_premium %}
+      - name: ikc_premium
+        description: IBM Knowledge Catalog - Premium edition
+        size: small
+        state: installed
+        installation_options:
+          enableDataQuality: False
+          enableKnowledgeGraph: False
+          useFDB: False
+          enableAISearch: False
+          enableSemanticAutomation: False
+          enableSemanticEnrichment: True
+          enableSemanticEmbedding: False
+          enableTextToSql: False
+          enableModelsOn: 'cpu'
+          customModelTextToSQL: granite-3-3-8b-instruct
+      {% endif %}
+          
+      {% if cp4d_ikc_standard %}
+      - name: ikc_standard
+        description: IBM Knowledge Catalog - Standard edition
+        size: small
+        state: installed
+        installation_options:
+          enableKnowledgeGraph: False
+          useFDB: False
+          enableAISearch: False
+          enableSemanticAutomation: False
+          enableSemanticEnrichment: True
+          enableSemanticEmbedding: False
+          enableTextToSql: False
+          enableModelsOn: 'cpu'
+          customModelTextToSQL: granite-3-3-8b-instruct
+      {% endif %}
+
+      {% if cp4d_wml %}
+      - name: wml
+        description: Watson Machine Learning
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_wml_accelerator %}
+      - name: wml-accelerator
+        description: Watson Machine Learning Accelerator
+        replicas: 1
+        size: small
+        state: installed
+      {% endif %}
+
+      {% if cp4d_ws %}
+      - name: ws
+        description: Watson Studio
+        state: installed
+      {% endif %}
+
+      {% if cp4d_ws_pipelines %}
+      - name: ws-pipelines
+        description: Orchestrateion Pipelines
+        state: installed
+        installation_options:
+          rbsimage: rbs-ext
+      {% endif %}
+
+      {% if cp4d_ws_runtimes %}
+      - name: ws-runtimes
+        description: Watson Studio Runtimes
+        state: installed 
+        installation_options:
+          kinds:
+          - ibm-cpd-ws-runtime-241-pygpu
+          - ibm-cpd-ws-runtime-251-pygpu
+          - ibm-cpd-ws-runtime-241-r
+          - ibm-cpd-ws-runtime-251-r
+      {% endif %}
+
+      {% if cp4d_productmaster %}
+      - name: productmaster
+        description: Product Master
+        size: small  
+        state: installed
+      {% endif %}

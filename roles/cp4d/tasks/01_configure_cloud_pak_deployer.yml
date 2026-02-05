@@ -1,0 +1,134 @@
+---
+- name: Create namespace for Cloud Pak Deployer
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: "{{ cp4d_deployer_namespace }}"
+
+- name: Create serviceaccount and permissions for Cloud Pak Deployer
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: ServiceAccount
+        metadata:
+          name: "{{ cp4d_deployer_sa }}"
+          namespace: "{{ cp4d_deployer_namespace }}"
+      - apiVersion: rbac.authorization.k8s.io/v1
+        kind: ClusterRoleBinding
+        metadata:
+         name: "{{ cp4d_deployer_sa }}-cluster-admin"
+         namespace: "{{ cp4d_deployer_namespace }}"
+        roleRef:
+          apiGroup: rbac.authorization.k8s.io
+          kind: ClusterRole
+          name: cluster-admin
+        subjects:
+          - kind: ServiceAccount
+            name: "{{ cp4d_deployer_sa }}"
+            namespace: "{{ cp4d_deployer_namespace }}"
+      - apiVersion: rbac.authorization.k8s.io/v1
+        kind: RoleBinding
+        metadata:
+          name: system:openshift:scc:privileged
+          namespace: "{{ cp4d_deployer_namespace }}"
+        roleRef:
+          apiGroup: rbac.authorization.k8s.io
+          kind: ClusterRole
+          name: system:openshift:scc:privileged
+        subjects:
+          - kind: ServiceAccount
+            name: "{{ cp4d_deployer_sa }}"
+            namespace: "{{ cp4d_deployer_namespace }}"
+
+- name: Get global pull-secret
+  kubernetes.core.k8s_info:
+    kind: Secret
+    name: pull-secret
+    namespace: openshift-config
+  register: global_pull_secret
+
+- name: Extract Entitlement Key
+  set_fact:
+    ent_key: >-
+      {{ (global_pull_secret.resources[0].data['.dockerconfigjson'] | 
+         b64decode | from_json).auths['cp.icr.io'].auth | 
+         b64decode | split(':') | last }}
+  when: global_pull_secret.resources | length > 0
+
+- name: Create the secret for the Deployer
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: cloud-pak-entitlement-key
+        namespace: "{{ cp4d_deployer_namespace }}"
+      stringData:
+        cp-entitlement-key: "{{ ent_key }}"
+
+- name: Create the pvc for Cloud Pak Deployer status
+  kubernetes.core.k8s:
+    state: present
+    definition:
+      - apiVersion: v1
+        kind: PersistentVolumeClaim
+        metadata:
+          name: cloud-pak-deployer-status
+          namespace: "{{ cp4d_deployer_namespace }}"
+        spec:
+          accessModes:
+            - ReadWriteMany
+          storageClassName: "{{ cp4d_file_storage }}"
+          resources:
+            requests:
+              storage: 5Gi
+
+- name: Create the configmap for the Cloud Pak Deployer
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'deployer-configmap.yml.j2') | from_yaml }}"
+    wait: true
+
+- name: Run the Cloud Pak Deployer job
+  kubernetes.core.k8s:
+    state: present
+    definition: "{{ lookup('template', 'deployer-job.yml.j2') | from_yaml }}"
+    wait: true
+
+- name: Wait for Deployer Pod to be ready for logging
+  kubernetes.core.k8s_info:
+    kind: Pod
+    namespace: "{{ cp4d_deployer_namespace }}"
+    label_selectors:
+      - app=cloud-pak-deployer
+  register: deployer_pods
+  until: 
+    - deployer_pods.resources | length > 0
+    - deployer_pods.resources[0].status.phase != 'Pending'
+  retries: 60
+  delay: 15
+
+- name: Stream Cloud Pak Deployer logs to console
+  ansible.builtin.shell: |
+    oc logs -f {{ deployer_pods.resources[0].metadata.name }} -n {{ cp4d_deployer_namespace }}
+  register: log_stream
+  no_log: false
+  changed_when: false
+
+- name: Verify Job Result
+  kubernetes.core.k8s_info:
+    kind: Job
+    name: cloud-pak-deployer
+    namespace: "{{ cp4d_deployer_namespace }}"
+  register: final_job_status
+
+- name: Verify Job success
+  ansible.builtin.assert:
+    that: 
+      - final_job_status.resources[0].status.succeeded | default(0) > 0
+    fail_msg: "Cloud Pak Deployer Job failed. Check 'oc logs {{ deployer_pods.resources[0].metadata.name }} -n {{ cp4d_deployer_namespace }}' for details."
+    success_msg: "Cloud Pak for Data installation completed successfully."

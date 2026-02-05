@@ -1,3 +1,0 @@
----
-- name: Install and configure cpd-cli for usage
-  ansible.builtin.include_tasks: 01_install_cpd_cli.yml

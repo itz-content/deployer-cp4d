@@ -1,0 +1,192 @@
+---
+cp4d_deployer_namespace: "cloud-pak-deployer"
+cp4d_deployer_sa: "cpd-sa"
+
+cp4d_version: "5.3.0"
+cp4d_ocp_version: "4.18"
+cp4d_openshift_ai: "True"
+cp4d_openshift_ai_gpu: "True"
+cp4d_file_storage: "ocs-external-storagecluster-cephfs"
+cp4d_block_storage: "ocs-external-storagecluster-ceph-rbd"
+
+cp4d_scheduler: false
+cp4d_analyticsengine: false
+cp4d_bigsql: false
+cp4d_ca: false
+cp4d_dashboard: false
+cp4d_datagate: false
+cp4d_datalineage: false
+cp4d_dataproduct: false
+cp4d_datastage_ent: false
+cp4d_datastage_ent_plus: false
+cp4d_db2: false
+cp4d_db2wh: false
+cp4d_dmc: false
+cp4d_dods: false
+cp4d_dp: false
+cp4d_dpra: false
+cp4d_dv: false
+cp4d_edb_cp4d: false
+cp4d_factsheet: false
+cp4d_hee: false
+cp4d_mantaflow: false
+cp4d_match360: false
+cp4d_mongodb: false
+cp4d_openpages: false
+cp4d_planning_analytics: false
+cp4d_replication: false
+cp4d_rstudio: false
+cp4d_spss: false
+cp4d_streamsets: false
+cp4d_syntheticdata: false
+cp4d_udp: false
+cp4d_voice_gateway: false
+cp4d_watson_assistant: false
+cp4d_watson_discovery: false
+cp4d_watson_openscale: false
+cp4d_watson_speech: false
+cp4d_watsonx_ai: false
+cp4d_watsonx_data: false
+cp4d_watsonx_dataintegration: false
+cp4d_watsonx_dataintelligence: false
+cp4d_watsonx_data_premium: false
+cp4d_watsonx_governance: false
+cp4d_watsonx_orchestrate: false
+cp4d_wca: false
+cp4d_wca_ansible: false
+cp4d_wca_z: false
+cp4d_wca_z_ce: false
+cp4d_wkc: false
+cp4d_ikc_premium: false
+cp4d_ikc_standard: false
+cp4d_wml: false
+cp4d_wml_accelerator: false
+cp4d_ws: false
+cp4d_ws_pipelines: false
+cp4d_ws_runtimes: false
+cp4d_productmaster: false
+
+models:
+  - model_id: allam-1-13b-instruct
+    state: false
+  - model_id: codellama-codellama-34b-instruct-hf
+    state: false
+  - model_id: codestral-2501
+    state: false
+  - model_id: codestral-2508
+    state: false
+  - model_id: codestral-22b
+    state: false
+  - model_id: devstral-medium-2507
+    state: false
+  - model_id: google-flan-t5-xl
+    state: false
+  - model_id: gpt-oss-20b
+    state: false
+  - model_id: gpt-oss-120b
+    state: false
+  - model_id: granite-4-h-micro
+    state: false
+  - model_id: granite-4-h-tiny
+    state: false
+  - model_id: granite-4-h-small
+    state: false
+  - model_id: ibm-granite-13b-instruct-v2
+    state: false
+  - model_id: granite-3-2-8b-instruct
+    state: false
+  - model_id: granite-3-3-8b-instruct
+    state: false
+  - model_id: granite-3-2b-instruct
+    state: false
+  - model_id: granite-3-8b-instruct
+    state: false
+  - model_id: granite-guardian-3-2b
+    state: false
+  - model_id: granite-guardian-3-8b
+    state: false
+  - model_id: granite-guardian-3-2-5b
+    state: false
+  - model_id: granite-3b-code-instruct
+    state: false
+  - model_id: granite-8b-code-instruct
+    state: false
+  - model_id: granite-20b-code-instruct
+    state: false
+  - model_id: granite-20b-code-base-schema-linking
+    state: false
+  - model_id: granite-20b-code-base-sql-gen
+    state: false
+  - model_id: granite-34b-code-instruct
+    state: false
+  - model_id: granite-docling-258M
+    state: false
+  - model_id: granite-vision-3-2-2b
+    state: false
+  - model_id: granite-vision-3-3-2b
+    state: false
+  - model_id: ibm-defense-3-3-8b-instruct
+    state: false
+  - model_id: ibm-defense-4-0-micro
+    state: false
+  - model_id: core42-jais-13b-chat
+    state: false
+  - model_id: llama-3-2-1b-instruct
+    state: false
+  - model_id: llama-4-maverick-17b-128e-instruct-fp8
+    state: false
+  - model_id: llama-4-maverick-17b-128e-instruct-int4
+    state: false
+  - model_id: llama-4-scout-17b-16e-instruct
+    state: false
+  - model_id: llama-4-scout-17b-16e-instruct-int4
+    state: false
+  - model_id: llama-3-3-70b-instruct
+    state: false
+  - model_id: llama-3-2-3b-instruct
+    state: false
+  - model_id: llama-3-2-11b-vision-instruct
+    state: false
+  - model_id: llama-3-2-90b-vision-instruct
+    state: false
+  - model_id: llama-guard-3-11b-vision
+    state: false
+  - model_id: llama-3-1-8b-instruct
+    state: false
+  - model_id: llama-3-1-70b-instruct
+    state: false
+  - model_id: ministral-8b-instruct
+    state: false
+  - model_id: mistral-small-3-2-24b-instruct-2506
+    state: false
+  - model_id: mistral-small-3-1-24b-instruct-2503
+    state: false
+  - model_id: mistral-medium-2505
+    state: false
+  - model_id: mistral-medium-2508
+    state: false
+  - model_id: mistral-large-instruct-2411
+    state: false
+  - model_id: pixtral-large-instruct
+    state: false
+  - model_id: voxtral-small-2507
+    state: false
+  # Embedding models
+  - model_id: all-minilm-l6-v2
+    state: false
+  - model_id: all-minilm-l12-v2
+    state: false
+  - model_id: granite-embedding-107m-multilingual
+    state: false
+  - model_id: granite-embedding-278m-multilingual
+    state: false
+  - model_id: granite-embedding-english-reranker-r2
+    state: false
+  - model_id: multilingual-e5-large
+    state: false
+  - model_id: ibm-slate-30m-english-rtrvr
+    state: false
+  - model_id: ibm-slate-125m-english-rtrvr
+    state: false
+  - model_id: ms-marco-minilm-l-12-v2
+    state: false
