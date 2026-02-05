@@ -1,8 +1,8 @@
 ---
-- name: Automatically generate a backup of CP4D if technologia allows it
+- name: Perform magic with CP4D
   hosts: localhost
   connection: local
   tasks:
-    - name: Restore CP4D
+    - name: We run CP4D here
       ansible.builtin.include_role:
-        name: restore_cp4d
+        name: cp4d
