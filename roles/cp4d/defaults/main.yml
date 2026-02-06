@@ -9,6 +9,8 @@ cp4d_openshift_ai_gpu: "True"
 cp4d_file_storage: "ocs-external-storagecluster-cephfs"
 cp4d_block_storage: "ocs-external-storagecluster-ceph-rbd"
 
+cp4d_deployer_job_backoff_limit: 3
+
 cp4d_scheduler: false
 cp4d_analyticsengine: false
 cp4d_bigsql: false

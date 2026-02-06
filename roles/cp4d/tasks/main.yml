@@ -1,3 +1,14 @@
 ---
 - name: Run setup configuration for Cloud Pak Deployer
   ansible.builtin.include_tasks: 01_configure_cloud_pak_deployer.yml
+
+- name: Run validation loop
+  ansible.builtin.include_tasks: 02_watch_results.yml
+  until: "job_status_check.resources[0].status.succeeded | default(0) > 0"
+  retries: {{ cp4d_deployer_job_backoff_limit }}
+  delay: 30
+
+- name: Final Validation
+  ansible.builtin.assert:
+    that: "job_status_check.resources[0].status.succeeded | default(0) > 0"
+    fail_msg: "Job failed after multiple retries."

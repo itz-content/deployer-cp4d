@@ -4,11 +4,11 @@ metadata:
   labels:
     app: cloud-pak-deployer
   name: cloud-pak-deployer
-  namespace: {{ cp4d_deployer_namespace }}
+  namespace: "{{ cp4d_deployer_namespace }}"
 spec:
   parallelism: 1
   completions: 1
-  backoffLimit: 3
+  backoffLimit: {{ cp4d_deployer_job_backoff_limit }}
   template:
     metadata:
       name: cloud-pak-deployer

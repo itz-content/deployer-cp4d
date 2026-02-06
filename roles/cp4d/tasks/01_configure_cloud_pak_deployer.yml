@@ -111,24 +111,4 @@
     - deployer_pods.resources[0].status.phase != 'Pending'
   retries: 60
   delay: 15
-
-- name: Stream Cloud Pak Deployer logs to console
-  ansible.builtin.shell: |
-    oc logs -f {{ deployer_pods.resources[0].metadata.name }} -n {{ cp4d_deployer_namespace }}
-  register: log_stream
-  no_log: false
-  changed_when: false
-
-- name: Verify Job Result
-  kubernetes.core.k8s_info:
-    kind: Job
-    name: cloud-pak-deployer
-    namespace: "{{ cp4d_deployer_namespace }}"
-  register: final_job_status
-
-- name: Verify Job success
-  ansible.builtin.assert:
-    that: 
-      - final_job_status.resources[0].status.succeeded | default(0) > 0
-    fail_msg: "Cloud Pak Deployer Job failed. Check 'oc logs {{ deployer_pods.resources[0].metadata.name }} -n {{ cp4d_deployer_namespace }}' for details."
-    success_msg: "Cloud Pak for Data installation completed successfully."
+  
