@@ -16,7 +16,7 @@
     namespace: "{{ cp4d_deployer_namespace }}"
     label_selectors:
       - app=cloud-pak-deployer
-    last: 5
+    tail_lines: 5
   register: final_logs
 
 - name: Deployment Summary
