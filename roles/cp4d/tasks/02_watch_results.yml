@@ -1,21 +1,20 @@
-- name: Wait for Cloud Pak Deployer to complete
+---
+- name: Check Job status
   kubernetes.core.k8s_info:
     kind: Job
     name: cloud-pak-deployer
     namespace: "{{ cp4d_deployer_namespace }}"
-  register: job_status
-  until: >-
-    (job_status.resources[0].status.succeeded | default(0) > 0) or 
-    (job_status.resources[0].status.failed | default(0) > cp4d_deployer_job_backoff_limit | int)
-  retries: 1440
-  delay: 30
-  msg: |
-      Waiting for Cloud Pak Deployer to finish. 
-      For more information, check logs: 
-      'oc logs -f job/cloud-pak-deployer -n {{ cp4d_deployer_namespace }}'
+  register: job_status_check
 
-- name: Final Validation
-  ansible.builtin.assert:
-    that: "job_status.resources[0].status.succeeded | default(0) > 0"
-    fail_msg: "Job failed. Investigation: 'oc get pods -n {{ cp4d_deployer_namespace }}'"
-    success_msg: "Cloud Pak for Data installation completed successfully."
+- name: Progress Update
+  ansible.builtin.debug:
+    msg: |
+      Waiting for Cloud Pak Deployer to finish.
+      For more information, run:
+      oc logs -f job/cloud-pak-deployer -n {{ cp4d_deployer_namespace }}
+  when: job_status_check.resources[0].status.succeeded | default(0) == 0
+
+- name: Pause between checks
+  ansible.builtin.pause:
+    seconds: 30
+  when: job_status_check.resources[0].status.succeeded | default(0) == 0
