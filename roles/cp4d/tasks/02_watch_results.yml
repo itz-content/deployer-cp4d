@@ -9,3 +9,21 @@
     (job_status.resources[0].status.failed | default(0) > cp4d_deployer_job_backoff_limit | int)
   retries: 1440
   delay: 30
+
+- name: Capture deployment summary from logs
+  kubernetes.core.k8s_log:
+    name: "{{ job_status.resources[0].metadata.name }}"
+    namespace: "{{ cp4d_deployer_namespace }}"
+    label_selectors:
+      - app=cloud-pak-deployer
+    last: 5
+  register: final_logs
+
+- name: Deployment Summary
+  ansible.builtin.debug:
+    msg: |
+      ****************************************************************
+      CLOUD PAK DEPLOYER COMPLETION SUMMARY
+      ****************************************************************
+      {{ final_logs.log_lines | join('\n') }}
+      ****************************************************************
