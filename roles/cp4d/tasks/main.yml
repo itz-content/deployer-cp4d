@@ -4,7 +4,3 @@
 
 - name: Run validation loop
   ansible.builtin.include_tasks: 02_watch_results.yml
-  loop: "{{ range(0, (cp4d_deployer_job_backoff_limit | int) + 100) | list }}"
-  when: >
-    (job_status_check.resources[0].status.succeeded | default(0) == 0) and
-    (job_status_check.resources[0].status.failed | default(0) <= cp4d_deployer_job_backoff_limit | int)
