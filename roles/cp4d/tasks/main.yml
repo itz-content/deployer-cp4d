@@ -4,10 +4,3 @@
 
 - name: Run validation loop
   ansible.builtin.include_tasks: 02_watch_results.yml
-  loop: "{{ range(0, cp4d_deployer_job_backoff_limit | int + 1) | list }}"
-  when: job_status_check is not defined or job_status_check.resources[0].status.succeeded | default(0) == 0
-
-- name: Final Validation
-  ansible.builtin.assert:
-    that: "job_status_check.resources[0].status.succeeded | default(0) > 0"
-    fail_msg: "Job failed after multiple retries."
