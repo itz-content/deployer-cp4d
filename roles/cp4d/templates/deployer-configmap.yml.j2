@@ -47,7 +47,7 @@ data:
       {% if cp4d_scheduler %}
       - name: scheduler 
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_analyticsengine %}
       - name: analyticsengine 
@@ -70,13 +70,13 @@ data:
           maxExecutorMemory: "50g"
           maxNumWorkers: 50
           localDirScaleFactor: 10
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_bigsql %}
       - name: bigsql
         description: Db2 Big SQL
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_ca %}
       - name: ca
@@ -86,44 +86,44 @@ data:
         - name: ca-instance
           metastore_ref: ca-metastore
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dashboard %}
       - name: dashboard
         description: Cognos Dashboards
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_datagate %}
       - name: datagate
         description: Db2 Data Gate
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_datalineage %}
       - name: datalineage
         description: IBM MANTA Data Lineage
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dataproduct %}
       - name: dataproduct
         description: Data Product Hub
         state: installed
-      {% endif %}
+      %- endif %}
         
       {% if cp4d_datastage_ent %}
       - name: datastage-ent
         description: DataStage Enterprise
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_datastage_ent_plus %}
       - name: datastage-ent-plus
         description: DataStage Enterprise Plus
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_db2 %}
       - name: db2
@@ -136,13 +136,13 @@ data:
           backup_size_gb: 20  
           transactionlog_size_gb: 20
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_db2wh %}
       - name: db2wh
         description: Db2 Warehouse
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dmc %}
       - name: dmc
@@ -153,27 +153,27 @@ data:
           description: Data Management Console
           size: medium
           storage_size_gb: 50
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dods %}
       - name: dods
         description: Decision Optimization
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dp %}
       - name: dp
         description: Data Privacy
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dpra %}
       - name: dpra
         description: Data Privacy Risk Assessment
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_dv %}
       - name: dv
@@ -182,7 +182,7 @@ data:
         instances:
         - name: data-virtualization
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_edb_cp4d %}
       - name: edb_cp4d
@@ -191,28 +191,28 @@ data:
         instances:
         - name: instance1
           version: "15.4"
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_factsheet %}
       - name: factsheet
         description: AI Factsheets
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_hee %}
       - name: hee
         description: Execution Engine for Apache Hadoop
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_mantaflow %}
       - name: mantaflow
         description: MANTA Automated Lineage
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_match360 %}
       - name: match360
@@ -222,19 +222,19 @@ data:
           scaleConfig: x-small
           onboard_timeout: 300
           ccs_http_timeout: 2000
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_mongodb %}
       - name: mongodb
         description: MongoDB for Cloud Pak for Data
         state: installed
-      {% endif %}
+      %- endif %}
         
       {% if cp4d_openpages %}
       - name: openpages
         description: OpenPages
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_planning_analytics %}
       - name: planning-analytics
@@ -247,7 +247,7 @@ data:
           couchdb_size_gb: 20
           mongo_size_gb: 20
           redis_size_gb: 20
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_replication %}
       - name: replication
@@ -256,45 +256,45 @@ data:
         state: installed
         installation_options:
           replication_license_type: IDRC    
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_rstudio %}
       - name: rstudio
         description: RStudio Server with R 3.6
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_spss %}
       - name: spss
         description: SPSS Modeler
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_streamsets %}
       - name: streamsets
         description: IBM StreamSets
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_syntheticdata %}
       - name: syntheticdata
         description: Synthetic Data Generator
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_udp %}
       - name: udp
         description: Data Integration for Unstructured Data
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_voice_gateway %}
       - name: voice-gateway
         description: Voice Gateway
         replicas: 1
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watson_assistant %}
       - name: watson-assistant
@@ -308,7 +308,7 @@ data:
           watsonxAiType: embedded
           syomModels: []
           ootbModels: []
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watson_discovery %}
       - name: watson-discovery
@@ -319,14 +319,14 @@ data:
           description: "Watson Discovery instance"
         installation_options:
           discovery_deployment_type: Production
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watson_openscale %}
       - name: watson-openscale
         description: Watson OpenScale
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watson_speech %}
       - name: watson-speech
@@ -356,7 +356,7 @@ data:
           - enUSAllisonV3Voice
           - enUSLisaV3Voice
           - enUSMichaelV3Voice
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_ai %}
       - name: watsonx_ai
@@ -370,7 +370,7 @@ data:
         - model_id: {{ model.model_id }}
           state: installed
         {% endfor %}
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_data %}
       - name: watsonx_data
@@ -379,7 +379,7 @@ data:
         installation_options:
           enable_lite_milvus: false
           scaleConfig: small    
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_dataintegration %}
       - name: watsonx_dataintegration
@@ -391,7 +391,7 @@ data:
           enableDataObservability: true
           enableUnstructuredDataIntegration: true
           enableReplication: true
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_dataintelligence %}
       - name: watsonx_dataintelligence
@@ -410,7 +410,7 @@ data:
           enableSemanticEmbedding: false
           enableSemanticEnrichment: true
           enableTextToSql: false
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_data_premium %}
       - name: watsonx_data_premium
@@ -419,7 +419,7 @@ data:
         installation_options:
           wxd_premium_enable_models_on: gpu
           licenseType: premium
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_governance %}
       - name: watsonx_governance
@@ -430,7 +430,7 @@ data:
           enableFactsheet: true
           enableOpenpages: true
           enableOpenscale: true
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_watsonx_orchestrate %}
       - name: watsonx_orchestrate
@@ -445,7 +445,7 @@ data:
             watsonxaiifm: true
             syomModels: []
             ootbModels: []
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wca %}
       - name: wca
@@ -455,25 +455,25 @@ data:
             enabled: false
           rag_enabled: true
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wca_ansible %}
       - name: wca-ansible
         description: watsonx Code Assistant for Red Hat Ansible Lightspeed
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wca_z %}
       - name: wca-z
         description: watsonx Code Assistant for Z
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wca_z_ce %}
       - name: wca-z-ce
         description: watsonx Code Assistant for Z Code Explanation
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wkc %}
       - name: wkc
@@ -484,7 +484,7 @@ data:
           enableKnowledgeGraph: False
           enableDataQuality: False
           useFDB: False
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_ikc_premium %}
       - name: ikc_premium
@@ -502,7 +502,7 @@ data:
           enableTextToSql: False
           enableModelsOn: 'cpu'
           customModelTextToSQL: granite-3-3-8b-instruct
-      {% endif %}
+      %- endif %}
           
       {% if cp4d_ikc_standard %}
       - name: ikc_standard
@@ -519,14 +519,14 @@ data:
           enableTextToSql: False
           enableModelsOn: 'cpu'
           customModelTextToSQL: granite-3-3-8b-instruct
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wml %}
       - name: wml
         description: Watson Machine Learning
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_wml_accelerator %}
       - name: wml-accelerator
@@ -534,13 +534,13 @@ data:
         replicas: 1
         size: small
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_ws %}
       - name: ws
         description: Watson Studio
         state: installed
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_ws_pipelines %}
       - name: ws-pipelines
@@ -548,7 +548,7 @@ data:
         state: installed
         installation_options:
           rbsimage: rbs-ext
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_ws_runtimes %}
       - name: ws-runtimes
@@ -560,11 +560,11 @@ data:
           - ibm-cpd-ws-runtime-251-pygpu
           - ibm-cpd-ws-runtime-241-r
           - ibm-cpd-ws-runtime-251-r
-      {% endif %}
+      %- endif %}
 
       {% if cp4d_productmaster %}
       - name: productmaster
         description: Product Master
         size: small  
         state: installed
-      {% endif %}
+      %- endif %}
