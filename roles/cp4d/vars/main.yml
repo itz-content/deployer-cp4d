@@ -1,0 +1,5 @@
+cp4d_db2: true
+cp4d_watsonx_governance: true
+cp4d_watsonx_orchestrate: true
+cp4d_wml: true
+cp4d_ws: true
