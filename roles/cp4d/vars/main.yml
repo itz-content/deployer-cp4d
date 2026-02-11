@@ -1,5 +1,8 @@
 cp4d_analyticsengine: true
-cp4d_spss: true
-cp4d_wml: true
+cp4d_datastage_ent_plus: true
+cp4d_db2: true
+cp4d_dmc: true
+cp4d_ikc_standard: true
+cp4d_match360: true
 cp4d_ws: true
 cp4d_ws_runtimes: true
