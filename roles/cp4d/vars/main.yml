@@ -1,9 +1,5 @@
 cp4d_analyticsengine: true
-cp4d_dataproduct: true
-cp4d_dashboard: true
-cp4d_datastage_ent_plus: true
-cp4dcp4d_db2_ws: true
-cp4d_dmc: true
-cp4d_dp: true
-cp4d_ikc_standard: true
-cp4d_mantaflow: true
+cp4d_spss: true
+cp4d_wml: true
+cp4d_ws: true
+cp4d_ws_runtimes: true
